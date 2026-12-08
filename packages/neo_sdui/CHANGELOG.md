@@ -1,3 +1,37 @@
+## 0.2.0
+
+Default look changes (apply to every theme, including ones that set none of the new styles):
+
+ - Callout titles use `panelTitle` (falls back to emphasized `body`, as before) and a `warning` callout's title now takes `theme.warning` instead of `onSurface`.
+ - Card titles use `rowTitle`; the card border sits on a 1px inset.
+ - A header inside a tab panel renders at the `subheading` level (falls back to `title`) instead of section size.
+ - Callout lists, accordion titles and FAQ carets read their look from the theme, with the old values as defaults.
+
+ - **FEAT**(neo_sdui): let a caption run carry an inline link like the pwa's <a>.
+ - **FEAT**(neo_sdui): theme the callout list, accordion title and card border inset.
+ - **FEAT**(neo_sdui): tint callouts per tone and tighten picker and use-case rows.
+ - **FEAT**(neo_sdui): let a step carry a link row with open and copy.
+ - **FEAT**(neo_sdui): render headers inside a tab panel on a subheading role.
+ - **FEAT**(neo_sdui): add an accordion block.
+ - **FEAT**(neo_sdui): let the faq take card items and a glyph caret from the theme.
+ - **FEAT**(neo_sdui): let callouts take tint, border, radius and padding from the theme.
+ - **FEAT**(neo_sdui): split section and inner spacing; theme header and text roles.
+ - **FEAT**(neo_sdui): let steps take their look and label format from the theme.
+ - **FEAT**(neo_sdui): let picker cards, list rows and plain groups take styles.
+ - **FEAT**(neo_sdui): let the tab switcher take its look from the theme.
+ - **FEAT**(neo_sdui): add per-block component styles to the theme.
+ - **FEAT**(neo_sdui): let the theme supply icon glyphs as builders.
+ - **FEAT**(neo_sdui): render strong text runs at weight 500.
+ - **FEAT**(neo_sdui): add NeoCssAngle so a css gradient angle holds on any box.
+ - **FEAT**(figwire): track the mcp theme ledger and compile it straight into the app file.
+ - **FIX**(neo_sdui): address pr review nits on the ledger, callout list and wire docs.
+ - **FIX**(neo_sdui): keep later tab headers at section size; wrap long code chips.
+ - **FIX**(neo_sdui_syntax): render code on the themed code surface.
+ - **FIX**(neo_sdui): load the real emphasis face; theme the code chip and faq caret.
+ - **FIX**(neo_sdui): skip the css angle transform on an empty box.
+ - **FIX**(figwire): reject compile values that would not build or point at the wrong key.
+ - **REFACTOR**(neo_sdui): give leadingIcon a colour override.
+
 ## 0.1.0
 
  - **REFACTOR**(neo_sdui): share the numbered step row between bare and R8 paths.

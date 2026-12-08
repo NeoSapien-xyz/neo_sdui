@@ -3,6 +3,37 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2026-12-09
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`neo_sdui` - `v0.2.0`](#neo_sdui---v020)
+ - [`neo_sdui_syntax` - `v0.1.1`](#neo_sdui_syntax---v011)
+ - [`neo_sdui_media` - `v0.1.1`](#neo_sdui_media---v011)
+
+---
+
+#### `neo_sdui` - `v0.2.0`
+
+ - See packages/neo_sdui/CHANGELOG.md: themed MCP guide styles, accordion block, step link rows, inline caption links, and the default look changes listed there.
+
+#### `neo_sdui_syntax` - `v0.1.1`
+
+ - **FIX**(neo_sdui_syntax): render code on the themed code surface (needs core `neo_sdui-v0.2.0` for `neoCodeSurface`).
+ - **FIX**(neo_sdui_syntax): keep the language badge inside the code box.
+
+#### `neo_sdui_media` - `v0.1.1`
+
+ - Core ref moved to `neo_sdui-v0.2.0` so it resolves alongside `neo_sdui_syntax`.
+
 ## 2026-08-29
 
 ### Changes
