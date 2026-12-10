@@ -139,10 +139,11 @@ keeps that commit on `dev`, while squash and rebase merges do not.
    sends every local tag):
    ```sh
    git fetch origin
+   ok=1
    for t in <tag1> <tag2> <tag3>; do
-     git merge-base --is-ancestor "$t" origin/dev || echo "NOT ON DEV: $t"
+     git merge-base --is-ancestor "$t" origin/dev || { echo "NOT ON DEV: $t"; ok=0; }
    done
-   git push origin <tag1> <tag2> <tag3>
+   [ "$ok" = 1 ] && git push origin <tag1> <tag2> <tag3>
    ```
    If a tag is not on `dev` (the PR was squashed or rebased), delete the local
    tags and recreate them, annotated, on the `dev` commit that carries the
