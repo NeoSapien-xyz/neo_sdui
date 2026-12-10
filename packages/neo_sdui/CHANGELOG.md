@@ -1,5 +1,12 @@
 ## 0.2.0
 
+**BREAKING** default look changes. These apply to every theme, including ones that set none of the new styles:
+
+ - Callout titles use `panelTitle` (falls back to emphasized `body`, as before), and a `warning` callout's title now takes `theme.warning` instead of `onSurface`.
+ - Card titles use `rowTitle`; the card border sits on a 1px inset.
+ - A header inside a tab panel renders at the `subheading` level (falls back to `title`) instead of section size.
+ - Callout lists, accordion titles and FAQ carets read their look from the theme, with the old values as defaults.
+
  - **REFACTOR**(neo_sdui): give leadingIcon a colour override. ([8c8e647c](https://github.com/NeoSapien-xyz/neo_sdui/commit/8c8e647cf0ef01ab84d4962a8c18c04d4eb72d60))
  - **FIX**(neo_sdui): address pr review nits on the ledger, callout list and wire docs. ([66e38a03](https://github.com/NeoSapien-xyz/neo_sdui/commit/66e38a03ce1da8279d23e13ad0babc1c723344e5))
  - **FIX**(neo_sdui): keep later tab headers at section size; wrap long code chips. ([02d864e0](https://github.com/NeoSapien-xyz/neo_sdui/commit/02d864e0052983aa7f75ab5498d06e35571dee04))
