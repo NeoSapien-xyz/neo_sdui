@@ -15,10 +15,37 @@ workspace:
   - packages/neo_sdui_syntax
 
 dev_dependencies:
-  melos: ^8.2.0
+  # 8.8.0 is the first release that reads `versionPrivatePackages` from config;
+  # older versions silently skip the publish_to: none add-ons.
+  melos: ^8.8.0
   # Only so `flutter analyze deliverables/**/theme.dart` can type-check a figwire
   # emit that binds fonts via GoogleFonts.* (the ledger's `imports`). Without it
   # the analyzer degrades to `Undefined name 'GoogleFonts'` and stops checking the
   # call's ARGUMENTS — which is how `fontFamilyFallback:` (not a param of the
   # generated methods) reached a device build. neo_sdui itself stays flutter+meta.
   google_fonts: ^6.3.3
+
+# Melos 7+ reads its config only from this key; it ignores melos.yaml.
+melos:
+  repository: https://github.com/NeoSapien-xyz/neo_sdui
+
+  command:
+    version:
+      # Rewrite each add-on's `neo_sdui` git `ref:` to the newly cut
+      # `neo_sdui-v<version>` tag on every `melos version`. The consuming app
+      # then pins core with the same ref string the add-ons use, so pub stops
+      # rejecting them ("neo_sdui_syntax from git is forbidden").
+      updateGitTagRefs: true
+      # The add-ons are publish_to: none; without this melos skips them.
+      versionPrivatePackages: true
+      # Put breaking-change explanations from commit bodies in the changelog.
+      changelogCommitBodies:
+        include: true
+
+  scripts:
+    analyze:
+      description: Analyze every package.
+      run: melos exec -- fvm flutter analyze
+    test:
+      description: Run every package's test suite.
+      run: melos exec --dir-exists=test -- fvm flutter test
